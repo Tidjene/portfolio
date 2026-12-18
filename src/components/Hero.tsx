@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Terminal, ChevronDown } from "lucide-react";
+import { Terminal, ChevronDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-cyber.jpg";
 
@@ -104,6 +104,21 @@ const Hero = () => {
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             >
               Me contacter
+            </Button>
+            <Button 
+              size="lg"
+              variant="outline"
+              className="border-primary/50 text-foreground hover:border-primary hover:text-primary hover:bg-primary/10 font-mono"
+              asChild
+            >
+              <a
+                href={`${import.meta.env.BASE_URL}CV_Cybersécurité.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                Télécharger CV
+              </a>
             </Button>
           </div>
         </div>

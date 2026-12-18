@@ -1,9 +1,14 @@
+import { useState } from "react";
+import { ExternalLink, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const Skills = () => {
+  const [badgeError, setBadgeError] = useState(false);
+
   const skillCategories = [
     {
-      title: "SOC & SIEM ",
+      title: "SOC & SIEM",
       skills: ["Wazuh", "Splunk", "ELK Stack", "Falco / Falcosidekick", "Suricata", "Snort", "Analyse de logs"]
     },
     {
@@ -24,7 +29,7 @@ const Skills = () => {
     },
     {
       title: "Sécurité Réseau",
-      skills: ["TCP/IP", "Wireshark", "Firewalls", "VPN", "IDS/IPS","zabbix"]
+      skills: ["TCP/IP", "Wireshark", "Firewalls", "VPN", "IDS/IPS", "Zabbix"]
     }
   ];
 
@@ -38,40 +43,49 @@ const Skills = () => {
           <div className="h-1 w-20 bg-primary mx-auto box-glow" />
         </div>
 
-        {/* Section TryHackMe - Navigateur Pleine Largeur */}
+        {/* Section TryHackMe - Carte Terminal & Badge Officiel */}
         <div className="mt-12 bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-4 md:p-6 box-glow overflow-hidden">
           <div className="font-mono space-y-4 text-xs md:text-sm">
             <div className="flex items-center space-x-2">
               <span className="text-primary">$</span>
-              <span className="text-foreground">firefox https://tryhackme.com/p/TidiX</span>
+              <span className="text-foreground">curl -s https://tryhackme.com/p/TidiX | grep -i stats</span>
             </div>
 
-            {/* Ingestion pleine largeur du cadre navigateur */}
-            <div className="-mx-4 -mb-4 md:-mx-6 md:-mb-6 mt-4">
-              <div className="w-full bg-muted/80 border-y border-primary/30 px-4 py-2 flex items-center justify-between text-xs font-mono">
-                <div className="flex items-center space-x-2">
-                  <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
+            <div className="rounded-lg border border-primary/30 bg-background/60 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="space-y-2 text-center md:text-left">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-primary font-bold text-base">
+                  <ShieldCheck className="w-5 h-5" />
+                  <span>Profil TryHackMe — TidiX</span>
                 </div>
-                <span className="text-muted-foreground truncate px-2">https://tryhackme.com/p/TidiX</span>
-                <a 
-                  href="https://tryhackme.com/p/TidiX" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline text-[11px] shrink-0"
-                >
-                  [Ouvrir ↗]
-                </a>
+                <p className="text-muted-foreground text-xs md:text-sm max-w-md">
+                  Pratique continue en sécurité offensive et défensive : CTF, Active Directory, OWASP Top 10 et investigation SOC.
+                </p>
               </div>
 
-              <div className="w-full h-[480px] bg-background/50 overflow-hidden">
-                <iframe 
-                  src="https://tryhackme.com/p/TidiX"
-                  title="Profil TryHackMe TidiX"
-                  loading="lazy"
-                  className="w-full h-full border-0"
-                />
+              <div className="flex flex-col items-center gap-4">
+                {!badgeError && (
+                  <img
+                    src="https://tryhackme-badges.s3.amazonaws.com/TidiX.png"
+                    alt="Badge TryHackMe TidiX"
+                    loading="lazy"
+                    onError={() => setBadgeError(true)}
+                    className="rounded border border-primary/30 max-w-full h-auto"
+                  />
+                )}
+                <Button
+                  size="sm"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono"
+                  asChild
+                >
+                  <a
+                    href="https://tryhackme.com/p/TidiX"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink className="w-4 h-4 mr-2" />
+                    Voir le profil TryHackMe
+                  </a>
+                </Button>
               </div>
             </div>
           </div>
