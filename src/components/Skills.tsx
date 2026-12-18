@@ -2,36 +2,66 @@ import { useState } from "react";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Skills = () => {
+  const { lang } = useLanguage();
   const [badgeError, setBadgeError] = useState(false);
 
-  const skillCategories = [
-    {
-      title: "SOC & SIEM",
-      skills: ["Wazuh", "Splunk", "ELK Stack", "Falco / Falcosidekick", "Suricata", "Snort", "Analyse de logs"]
-    },
-    {
-      title: "Pentesting",
-      skills: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "sqlmap", "Hydra", "John the Ripper", "Aircrack-ng"]
-    },
-    {
-      title: "Sécurité Système & Kernel",
-      skills: ["eBPF Rootkit Detection", "Seccomp", "SELinux", "AppArmor"]
-    },
-    {
-      title: "DevSecOps",
-      skills: ["Python", "Bash", "PowerShell", "Docker", "Kubernetes", "GitHub Actions", "Git", "GCP"]
-    },
-    {
-      title: "Sécurité Web & APIs",
-      skills: ["OWASP Top 10", "Injection SQL", "XSS", "CSRF", "API Security", "JWT", "FastAPI"]
-    },
-    {
-      title: "Sécurité Réseau",
-      skills: ["TCP/IP", "Wireshark", "Firewalls", "VPN", "IDS/IPS", "Zabbix"]
-    }
-  ];
+  const skillCategories =
+    lang === "fr"
+      ? [
+          {
+            title: "SOC & SIEM",
+            skills: ["Wazuh", "Splunk", "ELK Stack", "Falco / Falcosidekick", "Suricata", "Snort", "Analyse de logs"],
+          },
+          {
+            title: "Pentesting",
+            skills: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "sqlmap", "Hydra", "John the Ripper", "Aircrack-ng"],
+          },
+          {
+            title: "Sécurité Système & Kernel",
+            skills: ["eBPF Rootkit Detection", "Seccomp", "SELinux", "AppArmor"],
+          },
+          {
+            title: "DevSecOps",
+            skills: ["Python", "Bash", "PowerShell", "Docker", "Kubernetes", "GitHub Actions", "Git", "GCP"],
+          },
+          {
+            title: "Sécurité Web & APIs",
+            skills: ["OWASP Top 10", "Injection SQL", "XSS", "CSRF", "API Security", "JWT", "FastAPI"],
+          },
+          {
+            title: "Sécurité Réseau",
+            skills: ["TCP/IP", "Wireshark", "Firewalls", "VPN", "IDS/IPS", "Zabbix"],
+          },
+        ]
+      : [
+          {
+            title: "SOC & SIEM",
+            skills: ["Wazuh", "Splunk", "ELK Stack", "Falco / Falcosidekick", "Suricata", "Snort", "Log Analysis"],
+          },
+          {
+            title: "Pentesting",
+            skills: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "sqlmap", "Hydra", "John the Ripper", "Aircrack-ng"],
+          },
+          {
+            title: "System & Kernel Security",
+            skills: ["eBPF Rootkit Detection", "Seccomp", "SELinux", "AppArmor"],
+          },
+          {
+            title: "DevSecOps",
+            skills: ["Python", "Bash", "PowerShell", "Docker", "Kubernetes", "GitHub Actions", "Git", "GCP"],
+          },
+          {
+            title: "Web & API Security",
+            skills: ["OWASP Top 10", "SQL Injection", "XSS", "CSRF", "API Security", "JWT", "FastAPI"],
+          },
+          {
+            title: "Network Security",
+            skills: ["TCP/IP", "Wireshark", "Firewalls", "VPN", "IDS/IPS", "Zabbix"],
+          },
+        ];
 
   return (
     <section id="skills" className="py-20 px-4 relative">
@@ -55,10 +85,14 @@ const Skills = () => {
               <div className="space-y-2 text-center md:text-left">
                 <div className="flex items-center justify-center md:justify-start gap-2 text-primary font-bold text-base">
                   <ShieldCheck className="w-5 h-5" />
-                  <span>Profil TryHackMe — TidiX</span>
+                  <span>
+                    {lang === "fr" ? "Profil TryHackMe — TidiX" : "TryHackMe Profile — TidiX"}
+                  </span>
                 </div>
                 <p className="text-muted-foreground text-xs md:text-sm max-w-md">
-                  Pratique continue en sécurité offensive et défensive : CTF, Active Directory, OWASP Top 10 et investigation SOC.
+                  {lang === "fr"
+                    ? "Pratique continue en sécurité offensive et défensive : CTF, Active Directory, OWASP Top 10 et investigation SOC."
+                    : "Continuous hands-on practice in offensive and defensive security: CTFs, Active Directory, OWASP Top 10, and SOC investigation."}
                 </p>
               </div>
 
@@ -66,7 +100,7 @@ const Skills = () => {
                 {!badgeError && (
                   <img
                     src="https://tryhackme-badges.s3.amazonaws.com/TidiX.png"
-                    alt="Badge TryHackMe TidiX"
+                    alt={lang === "fr" ? "Badge TryHackMe TidiX" : "TryHackMe Badge TidiX"}
                     loading="lazy"
                     onError={() => setBadgeError(true)}
                     className="rounded border border-primary/30 max-w-full h-auto"
@@ -83,7 +117,7 @@ const Skills = () => {
                     rel="noopener noreferrer"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    Voir le profil TryHackMe
+                    {lang === "fr" ? "Voir le profil TryHackMe" : "View TryHackMe profile"}
                   </a>
                 </Button>
               </div>

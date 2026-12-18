@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Terminal, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@/assets/hero-cyber.jpg";
 
 const Hero = () => {
+  const { lang } = useLanguage();
   const [displayText, setDisplayText] = useState("");
   const fullText = "tidjene-ouedraogo@soc-analyst:~$ ./portfolio.sh";
 
@@ -49,7 +51,9 @@ const Hero = () => {
           {/* Terminal header */}
           <div className="flex items-center justify-center gap-2 text-primary mb-8 animate-float">
             <Terminal className="w-8 h-8" />
-            <span className="text-sm font-mono">SYSTÈME ACTIF</span>
+            <span className="text-sm font-mono">
+              {lang === "fr" ? "SYSTÈME ACTIF" : "SYSTEM ONLINE"}
+            </span>
           </div>
 
           {/* Typing effect */}
@@ -82,12 +86,16 @@ const Hero = () => {
             <span className="text-primary text-glow-strong">SOC ANALYST</span>
             <br />
             <span className="text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl font-mono">
-              BLUE TEAM &amp; DÉTECTION D&apos;INTRUSIONS
+              {lang === "fr"
+                ? "BLUE TEAM & DÉTECTION D'INTRUSIONS"
+                : "BLUE TEAM & INTRUSION DETECTION"}
             </span>
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-8 font-mono px-4">
-            Surveillance SIEM, threat hunting et réponse aux incidents — avec une culture offensive pour anticiper les menaces.
+            {lang === "fr"
+              ? "Surveillance SIEM, threat hunting et réponse aux incidents — avec une culture offensive pour anticiper les menaces."
+              : "SIEM monitoring, threat hunting, and incident response — backed by an offensive mindset to anticipate threats."}
           </p>
 
           {/* CTA Buttons */}
@@ -97,7 +105,7 @@ const Hero = () => {
               onClick={scrollToAbout}
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono box-glow transition-all hover:box-glow-strong"
             >
-              Explorer le profil
+              {lang === "fr" ? "Explorer le profil" : "Explore profile"}
             </Button>
             <Button 
               size="lg"
@@ -105,7 +113,7 @@ const Hero = () => {
               className="border-primary text-primary hover:bg-primary/10 font-mono"
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             >
-              Me contacter
+              {lang === "fr" ? "Me contacter" : "Contact me"}
             </Button>
           </div>
         </div>

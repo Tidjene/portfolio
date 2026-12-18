@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Globe, ZoomIn, ZoomOut } from "lucide-react";
 import { WORLD_POLYGONS } from "@/data/worldPolygons";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface GlobeHop {
   id: number;
@@ -62,6 +63,7 @@ function shortestAngleDiff(from: number, to: number) {
 }
 
 const CyberGlobe = ({ hops, activeHop, onSelectHop }: CyberGlobeProps) => {
+  const { lang } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeHopRef = useRef<number>(activeHop);
   const hopsRef = useRef<GlobeHop[]>(hops);
@@ -574,10 +576,10 @@ const CyberGlobe = ({ hops, activeHop, onSelectHop }: CyberGlobeProps) => {
           type="button"
           onClick={() => setZoomTarget(1.1, 24, 5)}
           className="px-2.5 py-1.5 rounded border border-primary/40 bg-background/85 backdrop-blur-sm text-foreground hover:border-primary hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer"
-          title="Vue Monde"
+          title={lang === "fr" ? "Vue Monde" : "World View"}
         >
           <Globe className="w-3.5 h-3.5 text-primary" />
-          <span className="hidden sm:inline">Vue Monde</span>
+          <span className="hidden sm:inline">{lang === "fr" ? "Vue Monde" : "World View"}</span>
         </button>
         <div className="flex items-center rounded border border-primary/40 bg-background/85 backdrop-blur-sm overflow-hidden">
           <button
@@ -603,7 +605,9 @@ const CyberGlobe = ({ hops, activeHop, onSelectHop }: CyberGlobeProps) => {
       </div>
 
       <div className="absolute bottom-3 left-3 font-mono text-[10px] sm:text-xs text-muted-foreground/85 bg-background/70 backdrop-blur-sm px-2 py-1 rounded border border-primary/20 pointer-events-none">
-        Glisser pour pivoter • Cliquer sur un nœud
+        {lang === "fr"
+          ? "Glisser pour pivoter • Cliquer sur un nœud"
+          : "Drag to rotate • Click a node"}
       </div>
     </div>
   );

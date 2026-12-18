@@ -3,6 +3,7 @@ import { GraduationCap, MapPin, Play, RotateCcw, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CyberGlobe from "@/components/CyberGlobe";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
 interface JourneyHop {
   id: number;
@@ -18,7 +19,7 @@ interface JourneyHop {
   lon: number;
 }
 
-const HOPS: JourneyHop[] = [
+const getHops = (lang: Language): JourneyHop[] => [
   {
     id: 1,
     code: "HOP_01",
@@ -26,8 +27,11 @@ const HOPS: JourneyHop[] = [
     city: "Ouagadougou",
     institution: "Lycée Privé des Assemblées de Dieu Penndel",
     shortName: "Lycée Penndel",
-    degree: "Baccalauréat",
-    highlight: "Obtention du Baccalauréat et d'une bourse d'études pour la Tunisie.",
+    degree: lang === "fr" ? "Baccalauréat" : "High School Diploma (Baccalauréat)",
+    highlight:
+      lang === "fr"
+        ? "Obtention du Baccalauréat et d'une bourse d'études pour la Tunisie."
+        : "Earned High School Diploma and a merit scholarship to study in Tunisia.",
     latency: "12 ms",
     lat: 12.37,
     lon: -1.52,
@@ -35,12 +39,18 @@ const HOPS: JourneyHop[] = [
   {
     id: 2,
     code: "HOP_02",
-    country: "Tunisie",
+    country: lang === "fr" ? "Tunisie" : "Tunisia",
     city: "Mahdia",
     institution: "Institut Supérieur des Sciences Appliquées et de Technologie de Mahdia",
     shortName: "ISSAT Mahdia",
-    degree: "Licence en Télécommunications",
-    highlight: "Première étape universitaire en Tunisie : bases solides en télécommunications et systèmes.",
+    degree:
+      lang === "fr"
+        ? "Licence en Télécommunications"
+        : "Bachelor's Degree in Telecommunications",
+    highlight:
+      lang === "fr"
+        ? "Première étape universitaire en Tunisie : bases solides en télécommunications et systèmes."
+        : "First university milestone in Tunisia: strong foundations in telecommunications and systems.",
     latency: "34 ms",
     lat: 35.5,
     lon: 11.05,
@@ -48,12 +58,18 @@ const HOPS: JourneyHop[] = [
   {
     id: 3,
     code: "HOP_03",
-    country: "Tunisie",
+    country: lang === "fr" ? "Tunisie" : "Tunisia",
     city: "Tunis",
     institution: "SUP'COM — École Supérieure des Communications de Tunis",
     shortName: "SUP'COM Tunis",
-    degree: "Master 2 — Cybersécurité Opérationnelle",
-    highlight: "Formation d'excellence en sécurité offensive, défensive et réponse aux incidents.",
+    degree:
+      lang === "fr"
+        ? "Master 2 — Cybersécurité Opérationnelle"
+        : "Master's Degree — Operational Cybersecurity",
+    highlight:
+      lang === "fr"
+        ? "Formation d'excellence en sécurité offensive, défensive et réponse aux incidents."
+        : "Advanced engineering training in offensive security, defensive operations, and incident response.",
     latency: "58 ms",
     lat: 36.85,
     lon: 10.18,
@@ -61,6 +77,8 @@ const HOPS: JourneyHop[] = [
 ];
 
 const AcademicJourney = () => {
+  const { lang } = useLanguage();
+  const hops = getHops(lang);
   const [activeHop, setActiveHop] = useState<number>(3);
   const [isTracing, setIsTracing] = useState<boolean>(false);
 
@@ -69,23 +87,23 @@ const AcademicJourney = () => {
 
     const timer = setInterval(() => {
       setActiveHop((prev) => {
-        if (prev >= HOPS.length) {
+        if (prev >= hops.length) {
           setIsTracing(false);
-          return HOPS.length;
+          return hops.length;
         }
         return prev + 1;
       });
     }, 1100);
 
     return () => clearInterval(timer);
-  }, [isTracing]);
+  }, [isTracing, hops.length]);
 
   const startTrace = () => {
     setActiveHop(1);
     setIsTracing(true);
   };
 
-  const currentHop = HOPS.find((h) => h.id === activeHop) ?? HOPS[2];
+  const currentHop = hops.find((h) => h.id === activeHop) ?? hops[2];
 
   return (
     <section id="journey" className="py-20 px-4 relative bg-cyber-dark/30 overflow-hidden">
@@ -96,7 +114,9 @@ const AcademicJourney = () => {
           </h2>
           <div className="h-1 w-20 bg-primary mx-auto box-glow" />
           <p className="mt-4 text-sm md:text-base font-mono text-muted-foreground max-w-2xl mx-auto">
-            Du Burkina Faso à SUP&apos;COM Tunis : le parcours académique étape par étape.
+            {lang === "fr"
+              ? "Du Burkina Faso à SUP'COM Tunis : le parcours académique étape par étape."
+              : "From Burkina Faso to SUP'COM Tunis: my academic journey step by step."}
           </p>
         </div>
 
@@ -106,7 +126,9 @@ const AcademicJourney = () => {
             <div className="flex items-center gap-2 text-primary overflow-x-auto">
               <Compass className="w-4 h-4 shrink-0" />
               <span className="whitespace-nowrap">
-                traceroute to supcom.tn (Tunis), 3 hops max — Burkina Faso ──▶ Tunisie
+                {lang === "fr"
+                  ? "traceroute to supcom.tn (Tunis), 3 hops max — Burkina Faso ──▶ Tunisie"
+                  : "traceroute to supcom.tn (Tunis), 3 hops max — Burkina Faso ──▶ Tunisia"}
               </span>
             </div>
             <Button
@@ -119,12 +141,12 @@ const AcademicJourney = () => {
               {isTracing ? (
                 <>
                   <RotateCcw className="w-3.5 h-3.5 mr-2 animate-spin" />
-                  Traçage en cours...
+                  {lang === "fr" ? "Traçage en cours..." : "Tracing route..."}
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 mr-2" />
-                  Tracer le parcours
+                  {lang === "fr" ? "Tracer le parcours" : "Trace journey"}
                 </>
               )}
             </Button>
@@ -133,7 +155,7 @@ const AcademicJourney = () => {
           <div className="relative space-y-4 lg:space-y-0">
             {/* Full-Width Interactive 3D Cyber Globe */}
             <CyberGlobe
-              hops={HOPS}
+              hops={hops}
               activeHop={activeHop}
               onSelectHop={(id) => {
                 setIsTracing(false);
@@ -173,7 +195,7 @@ const AcademicJourney = () => {
 
         {/* 3-Step 3D Perspective Cards */}
         <div className="grid md:grid-cols-3 gap-4 perspective-1000">
-          {HOPS.map((hop) => {
+          {hops.map((hop) => {
             const isSelected = hop.id === activeHop;
             return (
               <button
