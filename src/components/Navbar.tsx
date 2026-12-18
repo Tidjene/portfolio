@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Terminal, Menu, X, FileText } from "lucide-react";
+import { Terminal, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
@@ -7,6 +7,7 @@ const Navbar = () => {
 
   const navItems = [
     { label: "~/about", href: "#about" },
+    { label: "~/parcours", href: "#journey" },
     { label: "~/skills", href: "#skills" },
     { label: "~/projects", href: "#projects" },
     { label: "~/contact", href: "#contact" },
@@ -41,21 +42,6 @@ const Navbar = () => {
               {item.label}
             </button>
           ))}
-          <Button
-            size="sm"
-            variant="outline"
-            className="border-primary/50 text-primary hover:bg-primary/10 font-mono"
-            asChild
-          >
-            <a
-              href={`${import.meta.env.BASE_URL}CV_Cybersécurité.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText className="w-4 h-4 mr-2" />
-              CV
-            </a>
-          </Button>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -82,21 +68,6 @@ const Navbar = () => {
               {item.label}
             </button>
           ))}
-          <Button
-            size="sm"
-            variant="outline"
-            className="w-full border-primary/50 text-primary hover:bg-primary/10 font-mono"
-            asChild
-          >
-            <a
-              href={`${import.meta.env.BASE_URL}CV_Cybersécurité.pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText className="w-4 h-4 mr-2" />
-              Télécharger CV
-            </a>
-          </Button>
         </div>
       )}
     </header>

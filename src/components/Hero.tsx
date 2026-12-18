@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Terminal, ChevronDown, FileText } from "lucide-react";
+import { Terminal, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-cyber.jpg";
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState("");
-  const fullText = "tidjene-ouedraogo@specialiste-cyber:~$ ./portfolio.sh";
+  const fullText = "tidjene-ouedraogo@soc-analyst:~$ ./portfolio.sh";
 
   useEffect(() => {
     let currentIndex = 0;
@@ -79,13 +79,15 @@ const Hero = () => {
 
           {/* Main title */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-6 animate-glow-pulse break-words">
-            PENTESTER
-            <br />
             <span className="text-primary text-glow-strong">SOC ANALYST</span>
+            <br />
+            <span className="text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl font-mono">
+              BLUE TEAM &amp; DÉTECTION D&apos;INTRUSIONS
+            </span>
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-8 font-mono px-4">
-            Penser comme l'attaquant pour mieux défendre : de l'analyse de vulnérabilités à la réponse aux incidents.
+            Surveillance SIEM, threat hunting et réponse aux incidents — avec une culture offensive pour anticiper les menaces.
           </p>
 
           {/* CTA Buttons */}
@@ -104,21 +106,6 @@ const Hero = () => {
               onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
             >
               Me contacter
-            </Button>
-            <Button 
-              size="lg"
-              variant="outline"
-              className="border-primary/50 text-foreground hover:border-primary hover:text-primary hover:bg-primary/10 font-mono"
-              asChild
-            >
-              <a
-                href={`${import.meta.env.BASE_URL}CV_Cybersécurité.pdf`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FileText className="w-4 h-4 mr-2" />
-                Télécharger CV
-              </a>
             </Button>
           </div>
         </div>

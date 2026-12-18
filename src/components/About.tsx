@@ -4,19 +4,19 @@ import { Card, CardContent } from "@/components/ui/card";
 const About = () => {
   const features = [
     {
-      icon: Shield,
-      title: "Sécurité Offensive",
-      description: "Pentest web & Active Directory, CTF challenges"
+      icon: Lock,
+      title: "Sécurité Défensive & SOC",
+      description: "Monitoring SIEM (Wazuh, Splunk, ELK), détection d'intrusions et réponse aux incidents"
     },
     {
       icon: Terminal,
-      title: "Linux & Scripting",
-      description: "Administration système, automatisation, Kubernetes, Bash & Python"
+      title: "Linux, Cloud & Scripting",
+      description: "Administration système (RHCSA), automatisation, Kubernetes, Bash & Python"
     },
     {
-      icon: Lock,
-      title: "Sécurité Défensive",
-      description: "Détection d'intrusions, durcissement de configuration"
+      icon: Shield,
+      title: "Culture Offensive (Pentest)",
+      description: "Audits intrusifs, pentest web & Active Directory pour anticiper les TTP des attaquants"
     }
   ];
 
@@ -45,7 +45,7 @@ const About = () => {
     {/* Identification / Passwd */}
     <div className="text-primary whitespace-nowrap">$ cat /etc/passwd | grep tidjene</div>
     <div className="text-muted-foreground break-all">
-      tidjene:x:1000:1000:Tidjene (Cybersecurity Specialist):/home/tidjene:/bin/bash
+      tidjene:x:1000:1000:Tidjene (SOC Analyst):/home/tidjene:/bin/bash
     </div>
 
     {/* Statut Recherche D'emploi */}
@@ -54,7 +54,7 @@ const About = () => {
       JOB_SEARCH_STATUS=ACTIVE_LOOKING
     </div>
     <div className="text-muted-foreground break-all">
-      TARGET_ROLES="SOC Analyst, Pentester"
+      TARGET_ROLES="SOC Analyst, Blue Team Engineer"
     </div>   
   </div>
 </div>

@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Contact = () => {
@@ -20,12 +20,6 @@ const Contact = () => {
       label: "Email",
       href: "mailto:tidjeneouedraogo1@gmail.com",
       color: "hover:text-primary"
-    },
-    {
-      icon: FileText,
-      label: "CV (PDF)",
-      href: `${import.meta.env.BASE_URL}CV_Cybersécurité.pdf`,
-      color: "hover:text-emerald-400"
     }
   ];
 
