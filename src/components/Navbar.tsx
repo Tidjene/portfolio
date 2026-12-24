@@ -8,7 +8,6 @@ const Navbar = () => {
 
   const navItems = [
     { label: "~/about", href: "#about" },
-    { label: lang === "fr" ? "~/parcours" : "~/journey", href: "#journey" },
     { label: "~/skills", href: "#skills" },
     { label: "~/projects", href: "#projects" },
     { label: "~/contact", href: "#contact" },

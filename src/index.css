@@ -165,28 +165,4 @@ All colors MUST be HSL.
   .gradient-glow {
     background: var(--gradient-glow);
   }
-
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-
-  .cyber-map-grid {
-    background-image:
-      linear-gradient(to right, hsl(190 100% 50% / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(190 100% 50% / 0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
-  .cyber-plane-3d {
-    transform: rotateX(22deg) rotateZ(-2deg);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .cyber-plane-3d:hover {
-    transform: rotateX(14deg) rotateZ(0deg);
-  }
 }
