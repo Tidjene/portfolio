@@ -8,6 +8,14 @@ const Projects = () => {
     lang === "fr"
       ? [
           {
+            role: "En cours · Infrastructure PKI & Cryptographie",
+            title: "Système National de Facturation Électronique",
+            description:
+              "Conception et mise en œuvre d'une infrastructure à clés publiques (PKI) pour un système national de facturation électronique. Garantit la conformité, l'authenticité et la non-falsifiabilité des factures émises via EJBCA, SignServer et des mécanismes cryptographiques avancés.",
+            tags: ["PKI", "EJBCA", "SignServer", "Cryptographie", "Signature Électronique"],
+            isPrivate: true,
+          },
+          {
             role: "Production · Co-Founder & Security Lead",
             title: "PESAT Platform",
             description:
@@ -49,6 +57,14 @@ const Projects = () => {
           },
         ]
       : [
+          {
+            role: "In Progress · PKI & Cryptography",
+            title: "National E-Invoicing PKI System",
+            description:
+              "Design and implementation of a Public Key Infrastructure (PKI) for a national e-invoicing system. Ensures compliance, authenticity, and tamper-proof verification of issued invoices using EJBCA, SignServer, and advanced cryptographic controls.",
+            tags: ["PKI", "EJBCA", "SignServer", "Cryptography", "Digital Signatures"],
+            isPrivate: true,
+          },
           {
             role: "Production · Co-Founder & Security Lead",
             title: "PESAT Platform",
@@ -110,16 +126,19 @@ const Projects = () => {
           </p>
         </div>
 
-        {/* Asymmetric Bento Grid: 2 featured cards on top, 3 cards below */}
+        {/* Asymmetric Bento Grid (6 projects: 4+2, 2+4, 3+3) */}
         <div className="grid md:grid-cols-6 gap-6">
           {projects.map((project, index) => {
-            const isTopRow = index < 2;
+            const colSpan =
+              index === 0 || index === 3
+                ? "md:col-span-4"
+                : index === 1 || index === 2
+                ? "md:col-span-2"
+                : "md:col-span-3";
             return (
               <article
                 key={index}
-                className={`${
-                  isTopRow ? "md:col-span-3" : "md:col-span-2"
-                } rounded-[8px] border border-[#fff5df]/15 bg-[#0b2621] p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ff822e]/60 transition-colors`}
+                className={`${colSpan} rounded-[8px] border border-[#fff5df]/15 bg-[#0b2621] p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ff822e]/60 transition-colors`}
               >
                 <div className="space-y-3">
                   <span className="block text-xs font-semibold uppercase tracking-wider text-[#ff822e]">

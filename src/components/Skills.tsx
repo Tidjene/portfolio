@@ -1,10 +1,15 @@
-import { useState } from "react";
 import { ArrowUpRight, Award, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+const TRYHACKME_BADGE_SRC_DOC = `<!doctype html>
+<html>
+  <body style="margin:0;padding:0;background:transparent;overflow:hidden;display:flex;align-items:center;">
+    <script src="https://tryhackme.com/badge/t/843ccc72f564417288a86fadc03de1728882091ca430b33f0893b12af251c6d9384ee1bafc4091cc045940a66388e2f6?theme=dark"></script>
+  </body>
+</html>`;
+
 const Skills = () => {
   const { lang } = useLanguage();
-  const [badgeError, setBadgeError] = useState(false);
 
   const certifications = [
     {
@@ -107,9 +112,9 @@ const Skills = () => {
           </h2>
         </div>
 
-        {/* TryHackMe + Certifications 2-Column Block */}
+        {/* TryHackMe (Left) + Certifications (Right) 2-Column Block */}
         <div className="grid lg:grid-cols-12 gap-8 mb-16">
-          {/* TryHackMe Human Card */}
+          {/* TryHackMe Vertical Card */}
           <div className="lg:col-span-5 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ff822e]">
@@ -129,15 +134,14 @@ const Skills = () => {
             </div>
 
             <div className="space-y-4">
-              {!badgeError && (
-                <img
-                  src="https://tryhackme-badges.s3.amazonaws.com/TidiX.png"
-                  alt={lang === "fr" ? "Badge TryHackMe TidiX" : "TryHackMe Badge TidiX"}
-                  loading="lazy"
-                  onError={() => setBadgeError(true)}
-                  className="rounded-[5px] border border-[#fff5df]/15 max-w-full h-auto"
+              <div className="overflow-x-auto">
+                <iframe
+                  srcDoc={TRYHACKME_BADGE_SRC_DOC}
+                  title="TryHackMe Badge TidiX"
+                  className="w-[350px] h-[176px] border-0 bg-transparent overflow-hidden shrink-0"
+                  scrolling="no"
                 />
-              )}
+              </div>
               <a
                 href="https://tryhackme.com/p/TidiX"
                 target="_blank"
@@ -156,9 +160,7 @@ const Skills = () => {
           <div className="lg:col-span-7 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ffc576] mb-5">
               <Award className="w-4 h-4" />
-              <span>
-                {lang === "fr" ? "Certifications" : "Certifications"}
-              </span>
+              <span>Certifications</span>
             </div>
 
             <div className="divide-y divide-[#fff5df]/12">
