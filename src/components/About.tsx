@@ -1,121 +1,140 @@
-import { Shield, Terminal, Lock } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
+import { Plus, Minus } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const About = () => {
   const { lang } = useLanguage();
+  const [openIndex, setOpenIndex] = useState<number>(0);
 
-  const features =
+  const pillars =
     lang === "fr"
       ? [
           {
-            icon: Lock,
-            title: "Sécurité Défensive & SOC",
-            description:
-              "Monitoring SIEM (Wazuh, Splunk, ELK), détection d'intrusions et réponse aux incidents",
+            title: "Surveillance & Réponse aux Incidents (SOC)",
+            summary:
+              "Monitoring continu avec Wazuh, Splunk et ELK Stack, corrélation de logs, détection d'anomalies (Suricata, Snort, Falco) et qualification d'alertes en temps réel.",
           },
           {
-            icon: Terminal,
-            title: "Linux, Cloud & Scripting",
-            description:
-              "Administration système (RHCSA), automatisation, Kubernetes, Bash & Python",
+            title: "Audits & Culture Offensive (Pentest)",
+            summary:
+              "Expérience concrète en audits intrusifs (Web & Active Directory) acquise sur la plateforme PESAT et en CTF. Comprendre les techniques d'attaque me permet d'écrire de meilleures règles de détection.",
           },
           {
-            icon: Shield,
-            title: "Culture Offensive (Pentest)",
-            description:
-              "Audits intrusifs, pentest web & Active Directory pour anticiper les TTP des attaquants",
+            title: "Systèmes Linux, Cloud & Automatisation",
+            summary:
+              "Certifié RHCSA, à l'aise avec le durcissement système (SELinux, AppArmor, Seccomp), l'orchestration Kubernetes et l'automatisation en Python et Bash.",
           },
         ]
       : [
           {
-            icon: Lock,
-            title: "Defensive Security & SOC",
-            description:
-              "SIEM monitoring (Wazuh, Splunk, ELK), intrusion detection, and incident response",
+            title: "Monitoring & Incident Response (SOC)",
+            summary:
+              "Continuous monitoring with Wazuh, Splunk, and ELK Stack, log correlation, anomaly detection (Suricata, Snort, Falco), and real-time alert triage.",
           },
           {
-            icon: Terminal,
-            title: "Linux, Cloud & Scripting",
-            description:
-              "System administration (RHCSA), automation, Kubernetes, Bash & Python",
+            title: "Audits & Offensive Mindset (Pentest)",
+            summary:
+              "Hands-on intrusive testing experience (Web & Active Directory) gained on the PESAT platform and CTFs. Knowing how attackers operate helps me build stronger detection rules.",
           },
           {
-            icon: Shield,
-            title: "Offensive Mindset (Pentest)",
-            description:
-              "Intrusive audits, web & Active Directory pentesting to anticipate attacker TTPs",
+            title: "Linux Systems, Cloud & Automation",
+            summary:
+              "RHCSA certified, comfortable with system hardening (SELinux, AppArmor, Seccomp), Kubernetes security, and Python/Bash automation.",
           },
         ];
 
   return (
-    <section id="about" className="py-20 px-4 relative">
+    <section id="about" className="py-24 md:py-32 px-6 bg-[#10352e]">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-primary text-glow">$ whoami</span>
+        {/* Eyebrow + Display Title */}
+        <div className="mb-14">
+          <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80 mb-4">
+            <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
+            <span>{lang === "fr" ? "À propos" : "About me"}</span>
+          </div>
+          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#ffc576]">
+            {lang === "fr"
+              ? "PENSER L'ATTAQUE. BÂTIR LA DÉFENSE."
+              : "THINK THE ATTACK. BUILD THE DEFENSE."}
           </h2>
-          <div className="h-1 w-20 bg-primary mx-auto box-glow" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <div className="space-y-6">
+        {/* 2-Column Editorial Split */}
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          {/* Left narrative column */}
+          <div className="lg:col-span-6 space-y-6 text-[#fff5df]/90 text-base sm:text-lg leading-relaxed">
             {lang === "fr" ? (
               <>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  Titulaire d&apos;un <span className="text-primary font-semibold">Master 2 en Cybersécurité Opérationnelle de SUP&apos;COM Tunis</span>
+                <p>
+                  Diplômé d&apos;un{" "}
+                  <span className="text-[#ffc576] font-semibold">
+                    Master 2 en Cybersécurité Opérationnelle à SUP&apos;COM Tunis
+                  </span>
+                  , j&apos;ai choisi de mettre mes compétences au service de la défense des systèmes et des équipes qui les opèrent.
                 </p>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  En tant que <span className="text-primary font-semibold">Co-Founder &amp; Security Lead sur PESAT</span>, j&apos;assure la conduite des audits intrusifs (pentests), la rédaction de la PSSI et la mise en place du monitoring. J&apos;identifie les vulnérabilités critiques et déploie des mesures correctives pour sécuriser les systèmes en production.
+                <p>
+                  En tant que{" "}
+                  <span className="text-[#ffc576] font-semibold">
+                    Co-Founder &amp; Security Lead sur PESAT
+                  </span>
+                  , j&apos;ai conduit des audits intrusifs en production, rédigé la politique de sécurité (PSSI) et mis en place la surveillance continue pour corriger plus de 20 vulnérabilités critiques.
+                </p>
+                <p className="text-[#fff5df]/75 text-base">
+                  Aujourd&apos;hui, je recherche un poste d&apos;
+                  <strong className="text-[#fff5df]">Analyste SOC</strong> où je pourrai transformer ma rigueur technique et ma curiosité offensive en détection fiable et réactive.
                 </p>
               </>
             ) : (
               <>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  Holder of a <span className="text-primary font-semibold">Master&apos;s Degree in Operational Cybersecurity from SUP&apos;COM Tunis</span>
+                <p>
+                  Holding a{" "}
+                  <span className="text-[#ffc576] font-semibold">
+                    Master&apos;s Degree in Operational Cybersecurity from SUP&apos;COM Tunis
+                  </span>
+                  , I focus on defending production systems and supporting the teams behind them.
                 </p>
-                <p className="text-lg leading-relaxed text-muted-foreground">
-                  As <span className="text-primary font-semibold">Co-Founder &amp; Security Lead at PESAT</span>, I lead intrusive security audits (pentests), author the security policy (PSSI), and deploy continuous monitoring. I identify critical vulnerabilities and implement remediation to secure production systems.
+                <p>
+                  As{" "}
+                  <span className="text-[#ffc576] font-semibold">
+                    Co-Founder &amp; Security Lead at PESAT
+                  </span>
+                  , I led intrusive production audits, authored the security policy (PSSI), and deployed continuous monitoring to remediate 20+ critical vulnerabilities.
+                </p>
+                <p className="text-[#fff5df]/75 text-base">
+                  I am now looking for a{" "}
+                  <strong className="text-[#fff5df]">SOC Analyst</strong> role where I can turn my technical rigor and offensive mindset into fast, accurate threat detection.
                 </p>
               </>
             )}
           </div>
 
-          <div className="bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-4 md:p-6 box-glow overflow-x-auto">
-  <div className="font-mono space-y-2 text-xs md:text-sm">
-    {/* Identification / Passwd */}
-    <div className="text-primary whitespace-nowrap">$ cat /etc/passwd | grep tidjene</div>
-    <div className="text-muted-foreground break-all">
-      tidjene:x:1000:1000:Tidjene (SOC Analyst):/home/tidjene:/bin/bash
-    </div>
-
-    {/* Statut Recherche D'emploi */}
-    <div className="text-primary pt-2 whitespace-nowrap">$ env | grep -E "STATUS|TARGET"</div>
-    <div className="text-emerald-400 font-semibold break-all">
-      JOB_SEARCH_STATUS=ACTIVE_LOOKING
-    </div>
-    <div className="text-muted-foreground break-all">
-      TARGET_ROLES="SOC Analyst, Blue Team Engineer"
-    </div>   
-  </div>
-</div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {features.map((feature, index) => (
-            <Card 
-              key={index} 
-              className="bg-card/50 backdrop-blur-sm border-primary/30 hover:border-primary/60 transition-all hover:box-glow group"
-            >
-              <CardContent className="p-6 space-y-4">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <feature.icon className="w-6 h-6 text-primary" />
+          {/* Right accordion column (Djassa Life style) */}
+          <div className="lg:col-span-6 border-t border-[#fff5df]/20">
+            {pillars.map((pillar, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <div key={index} className="border-b border-[#fff5df]/20">
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                    className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer bg-transparent border-none group"
+                  >
+                    <span className="text-lg sm:text-xl font-bold text-[#fff5df] group-hover:text-[#ffc576] transition-colors">
+                      {pillar.title}
+                    </span>
+                    <span className="w-8 h-8 rounded-[5px] border border-[#fff5df]/20 flex items-center justify-center shrink-0 text-[#ff822e] group-hover:border-[#ff822e] transition-colors">
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="pb-5 pr-10 text-sm sm:text-base text-[#fff5df]/80 leading-relaxed">
+                      {pillar.summary}
+                    </div>
+                  )}
                 </div>
-                <h3 className="text-xl font-bold text-primary">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,4 @@
-import { Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -15,86 +14,94 @@ const TikTokIcon = ({ className }: { className?: string }) => (
 
 const Contact = () => {
   const { lang } = useLanguage();
+
   const contactLinks = [
     {
       icon: Linkedin,
       label: "LinkedIn",
+      handle: "linkedin.com/in/tidjene-ouedraogo",
       href: "https://www.linkedin.com/in/tidjene-ouedraogo/",
-      color: "hover:text-secondary"
     },
     {
       icon: Mail,
       label: "Email",
+      handle: "tidjeneouedraogo1@gmail.com",
       href: "mailto:tidjeneouedraogo1@gmail.com",
-      color: "hover:text-primary"
     },
     {
       icon: TikTokIcon,
       label: "TikTok",
+      handle: "@tidix_cyber",
       href: "https://www.tiktok.com/@tidix_cyber",
-      color: "hover:text-pink-500"
-    }
+    },
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 relative">
-      <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-primary text-glow">$ cat ~/contact</span>
-          </h2>
-          <div className="h-1 w-20 bg-primary mx-auto box-glow" />
-        </div>
+    <section id="contact" className="pt-24 pb-12 px-6 bg-[#191817]">
+      <div className="container mx-auto max-w-6xl">
+        <div className="grid lg:grid-cols-12 gap-12 items-start pb-20 border-b border-[#fff5df]/15">
+          {/* Left editorial CTA */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80">
+              <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
+              <span>Contact</span>
+            </div>
 
-        <div className="bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-6 md:p-8 lg:p-12 box-glow text-center">
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-8 font-mono break-words px-2">
-            {lang === "fr"
-              ? "Intéressé par une collaboration ou simplement échanger sur la cybersécurité ?"
-              : "Interested in collaborating or simply discussing cybersecurity?"}
-          </p>
-          
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+            <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df]">
+              {lang === "fr" ? "ON DISCUTE ?" : "LET'S TALK."}
+            </h2>
+
+            <p className="text-base sm:text-lg text-[#fff5df]/80 max-w-lg leading-relaxed">
+              {lang === "fr"
+                ? "Vous recrutez un Analyste SOC ou souhaitez échanger sur la cybersécurité opérationnelle ? Écrivez-moi directement, je réponds rapidement."
+                : "Hiring a SOC Analyst or looking to discuss operational cybersecurity? Reach out directly—I reply fast."}
+            </p>
+          </div>
+
+          {/* Right clean contact rows */}
+          <div className="lg:col-span-6 border-t border-[#fff5df]/20">
             {contactLinks.map((link, index) => (
-              <Button
+              <a
                 key={index}
-                size="lg"
-                variant="outline"
-                className={`border-primary/50 font-mono group ${link.color} transition-all`}
-                asChild
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-5 border-b border-[#fff5df]/20 flex items-center justify-between gap-4 group"
               >
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  <link.icon className="w-5 h-5 mr-2 group-hover:animate-pulse" />
-                  {link.label}
-                </a>
-              </Button>
+                <div className="flex items-center gap-4">
+                  <span className="w-10 h-10 rounded-[5px] border border-[#fff5df]/20 bg-[#0e0e0e] flex items-center justify-center text-[#ff822e] group-hover:border-[#ff822e] transition-colors">
+                    <link.icon className="w-5 h-5" />
+                  </span>
+                  <div>
+                    <p className="text-base sm:text-lg font-bold text-[#fff5df] group-hover:text-[#ffc576] transition-colors">
+                      {link.label}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#fff5df]/60">
+                      {link.handle}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-[#ff822e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
             ))}
           </div>
-
-          <div className="mt-12 pt-8 border-t border-primary/30">
-            <div className="font-mono text-xs md:text-sm text-muted-foreground space-y-2">
-              <div className="text-primary whitespace-nowrap overflow-x-auto">$ cat message.txt</div>
-              <div className="text-xs opacity-70 break-words">
-                {lang === "fr"
-                  ? "La sécurité n'est pas un produit, mais un processus continu d'amélioration et d'adaptation face aux menaces émergentes."
-                  : "Security is not a product, but a continuous process of improvement and adaptation against emerging threats."}
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Footer */}
-        <div className="mt-12 text-center px-4">
-          <div className="font-mono text-xs md:text-sm text-muted-foreground space-y-2">
-            <div className="text-primary break-words">
-              {lang === "fr"
-                ? '$ echo "Forgé avec ❤️, un terminal sombre et une bonne dose de curiosité."'
-                : '$ echo "Crafted with ❤️, a dark terminal, and a healthy dose of curiosity."'}
-            </div>
-            <div className="text-xs opacity-70 break-words">
-              © 2026 | Cyber Portfolio 
-            </div>
+        {/* Minimal Footer */}
+        <footer className="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#fff5df]/60">
+          <div className="flex items-center gap-3">
+            <span className="font-display text-base text-[#fff5df] tracking-tight">
+              TIDJENE <span className="text-[#ff822e]">OUEDRAOGO</span>
+            </span>
+            <span>·</span>
+            <span>© 2026</span>
           </div>
-        </div>
+          <p>
+            {lang === "fr"
+              ? "SOC Analyst · Cybersécurité Opérationnelle"
+              : "SOC Analyst · Operational Cybersecurity"}
+          </p>
+        </footer>
       </div>
     </section>
   );

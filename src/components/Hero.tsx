@@ -1,132 +1,118 @@
-import { useEffect, useState } from "react";
-import { Terminal, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@/assets/hero-cyber.jpg";
 
 const Hero = () => {
   const { lang } = useLanguage();
-  const [displayText, setDisplayText] = useState("");
-  const fullText = "tidjene-ouedraogo@soc-analyst:~$ ./portfolio.sh";
 
-  useEffect(() => {
-    let currentIndex = 0;
-    const interval = setInterval(() => {
-      if (currentIndex <= fullText.length) {
-        setDisplayText(fullText.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image with overlay */}
+    <section
+      id="hero"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#100f0d] pt-24 pb-8"
+    >
+      {/* Atmospheric background with warm dark vignette */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroImage} 
-          alt="Cyber workspace" 
-          className="w-full h-full object-cover opacity-20"
+        <img
+          src={heroImage}
+          alt=""
+          className="w-full h-full object-cover opacity-25 scale-105"
         />
-        <div className="absolute inset-0 gradient-cyber" />
-        <div className="absolute inset-0 gradient-glow" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0e0e0e] via-[#0e0e0e]/85 to-[#0e0e0e]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] via-transparent to-[#0e0e0e]/60" />
       </div>
 
-      {/* Scanline effect */}
-      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-        <div className="absolute w-full h-px bg-primary/20 animate-scan" />
-      </div>
+      {/* Main Hero Content */}
+      <div className="relative z-10 container mx-auto max-w-6xl px-6 my-auto py-12">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left editorial column */}
+          <div className="lg:col-span-8 space-y-6 text-left">
+            <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80">
+              <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
+              <span>
+                {lang === "fr"
+                  ? "Tunis · Analyste SOC & Cybersécurité Opérationnelle"
+                  : "Tunis · SOC Analyst & Operational Cybersecurity"}
+              </span>
+            </div>
 
-      {/* Content */}
-      <div className="relative z-20 container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Terminal header */}
-          <div className="flex items-center justify-center gap-2 text-primary mb-8 animate-float">
-            <Terminal className="w-8 h-8" />
-            <span className="text-sm font-mono">
-              {lang === "fr" ? "SYSTÈME ACTIF" : "SYSTEM ONLINE"}
-            </span>
-          </div>
+            <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[6.2rem] text-[#fff5df]">
+              SOC ANALYST
+              <br />
+              <span className="text-[#ff822e]">
+                {lang === "fr" ? "DÉFENSE HUMAINE." : "HUMAN DEFENSE."}
+              </span>
+            </h1>
 
-          {/* Typing effect */}
-          <div className="bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-4 md:p-6 box-glow mb-8 overflow-x-auto">
-            <div className="font-mono text-left text-sm md:text-base whitespace-nowrap">
-              <span className="text-primary">{displayText}</span>
-              <span className="animate-blink text-primary">▊</span>
+            <p className="text-base sm:text-lg md:text-xl text-[#fff5df]/85 max-w-2xl leading-relaxed">
+              {lang === "fr"
+                ? "Je m'appelle Tidjene Ouedraogo. Je surveille, j'investigue et je protège les systèmes en production — avec la curiosité d'un pentester pour anticiper chaque menace."
+                : "I'm Tidjene Ouedraogo. I monitor, investigate, and protect production systems — bringing a pentester's curiosity to anticipate every threat."}
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                type="button"
+                onClick={() => scrollTo("projects")}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-[5px] bg-[#ff822e] hover:bg-[#ff944d] text-[#100e0b] font-bold text-sm sm:text-base transition-colors cursor-pointer"
+              >
+                <span>{lang === "fr" ? "Voir mes projets" : "Explore projects"}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollTo("contact")}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[5px] border border-[#fff5df]/30 hover:border-[#ff822e] text-[#fff5df] hover:text-[#ffc576] font-semibold text-sm sm:text-base transition-colors cursor-pointer bg-transparent"
+              >
+                <span>{lang === "fr" ? "Me contacter" : "Get in touch"}</span>
+              </button>
             </div>
           </div>
 
-          {/* Profile Photo */}
-          <div className="flex justify-center mb-8">
-            <div className="relative group">
-              <div className="w-40 h-40 rounded-full border-4 border-primary/50 box-glow overflow-hidden bg-card/50 backdrop-blur-sm flex items-center justify-center">
-                {/* Remplacez /placeholder.svg par l'URL de votre photo */}
-                <img 
-                  src={`${import.meta.env.BASE_URL}image.jpg`} 
-                  alt="Profile" 
+          {/* Right human portrait column */}
+          <div className="lg:col-span-4 flex justify-start lg:justify-end">
+            <div className="relative w-64 sm:w-72 lg:w-full max-w-[300px]">
+              <div className="aspect-[4/5] rounded-[8px] overflow-hidden border border-[#fff5df]/15 bg-[#191817]">
+                <img
+                  src={`${import.meta.env.BASE_URL}image.jpg`}
+                  alt="Tidjene Ouedraogo"
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-primary rounded-full flex items-center justify-center border-2 border-background animate-pulse">
-                <span className="text-primary-foreground text-xs font-bold">✓</span>
+              <div className="mt-3 flex items-center justify-between text-xs text-[#fff5df]/75">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  {lang === "fr" ? "Disponible · Poste SOC" : "Available · SOC Role"}
+                </span>
+                <span className="text-[#ffc576] font-semibold">SUP&apos;COM M2</span>
               </div>
             </div>
-          </div>
-
-          {/* Main title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-6 animate-glow-pulse break-words">
-            <span className="text-primary text-glow-strong">SOC ANALYST</span>
-            <br />
-            <span className="text-foreground text-xl sm:text-2xl md:text-3xl lg:text-4xl font-mono">
-              {lang === "fr"
-                ? "BLUE TEAM & DÉTECTION D'INTRUSIONS"
-                : "BLUE TEAM & INTRUSION DETECTION"}
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-8 font-mono px-4">
-            {lang === "fr"
-              ? "Surveillance SIEM, threat hunting et réponse aux incidents — avec une culture offensive pour anticiper les menaces."
-              : "SIEM monitoring, threat hunting, and incident response — backed by an offensive mindset to anticipate threats."}
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button 
-              size="lg"
-              onClick={scrollToAbout}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono box-glow transition-all hover:box-glow-strong"
-            >
-              {lang === "fr" ? "Explorer le profil" : "Explore profile"}
-            </Button>
-            <Button 
-              size="lg"
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary/10 font-mono"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              {lang === "fr" ? "Me contacter" : "Contact me"}
-            </Button>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <button
-        onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-primary animate-bounce cursor-pointer bg-transparent border-none"
-        aria-label="Scroll down"
-      >
-        <ChevronDown className="w-8 h-8" />
-      </button>
+      {/* Bottom utility bar */}
+      <div className="relative z-10 container mx-auto max-w-6xl px-6 pt-6 border-t border-[#fff5df]/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#fff5df]/65">
+        <button
+          type="button"
+          onClick={() => scrollTo("about")}
+          className="inline-flex items-center gap-1.5 hover:text-[#ff822e] transition-colors cursor-pointer bg-transparent border-none"
+        >
+          <span>{lang === "fr" ? "Découvrir mon parcours" : "Explore my story"}</span>
+          <ArrowDownRight className="w-4 h-4 text-[#ff822e]" />
+        </button>
+
+        <span>
+          {lang === "fr"
+            ? "Blue Team · SIEM · Threat Hunting · Culture Offensive"
+            : "Blue Team · SIEM · Threat Hunting · Offensive Mindset"}
+        </span>
+      </div>
     </section>
   );
 };

@@ -1,12 +1,38 @@
 import { useState } from "react";
-import { ExternalLink, ShieldCheck } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Award, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const Skills = () => {
   const { lang } = useLanguage();
   const [badgeError, setBadgeError] = useState(false);
+
+  const certifications = [
+    {
+      name: "RHCSA (Red Hat Certified System Administrator)",
+      issuer: "Red Hat",
+      status: "completed" as const,
+    },
+    {
+      name: "Google Cybersecurity Certificate",
+      issuer: "Google / Coursera",
+      status: "completed" as const,
+    },
+    {
+      name: "Ethical Hacker",
+      issuer: "Cisco Networking Academy",
+      status: "completed" as const,
+    },
+    {
+      name: "Security, Compliance, and Identity Fundamentals",
+      issuer: "Microsoft",
+      status: "completed" as const,
+    },
+    {
+      name: "CPTS (Certified Penetration Testing Specialist)",
+      issuer: "HackTheBox",
+      status: "in_progress" as const,
+    },
+  ];
 
   const skillCategories =
     lang === "fr"
@@ -20,7 +46,7 @@ const Skills = () => {
             skills: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "sqlmap", "Hydra", "John the Ripper", "Aircrack-ng"],
           },
           {
-            title: "Sécurité Système & Kernel",
+            title: "Système & Kernel",
             skills: ["eBPF Rootkit Detection", "Seccomp", "SELinux", "AppArmor"],
           },
           {
@@ -46,7 +72,7 @@ const Skills = () => {
             skills: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "sqlmap", "Hydra", "John the Ripper", "Aircrack-ng"],
           },
           {
-            title: "System & Kernel Security",
+            title: "System & Kernel",
             skills: ["eBPF Rootkit Detection", "Seccomp", "SELinux", "AppArmor"],
           },
           {
@@ -64,135 +90,133 @@ const Skills = () => {
         ];
 
   return (
-    <section id="skills" className="py-20 px-4 relative">
+    <section id="skills" className="py-24 md:py-32 px-6 bg-[#0e0e0e]">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-primary text-glow">$ ./hands-on_and_certs.sh --list-all</span>
+        {/* Eyebrow + Display Title */}
+        <div className="mb-14">
+          <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80 mb-4">
+            <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
+            <span>
+              {lang === "fr"
+                ? "Pratique & Certifications"
+                : "Hands-on & Certifications"}
+            </span>
+          </div>
+          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df]">
+            {lang === "fr" ? "SUR LE TERRAIN." : "ON THE FIELD."}
           </h2>
-          <div className="h-1 w-20 bg-primary mx-auto box-glow" />
         </div>
 
-        {/* Section TryHackMe - Carte Terminal & Badge Officiel */}
-        <div className="mt-12 bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-4 md:p-6 box-glow overflow-hidden">
-          <div className="font-mono space-y-4 text-xs md:text-sm">
-            <div className="flex items-center space-x-2">
-              <span className="text-primary">$</span>
-              <span className="text-foreground">curl -s https://tryhackme.com/p/TidiX | grep -i stats</span>
+        {/* TryHackMe + Certifications 2-Column Block */}
+        <div className="grid lg:grid-cols-12 gap-8 mb-16">
+          {/* TryHackMe Human Card */}
+          <div className="lg:col-span-5 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ff822e]">
+                <ShieldCheck className="w-4 h-4" />
+                <span>TryHackMe · TidiX</span>
+              </div>
+              <h3 className="text-2xl font-bold text-[#fff5df]">
+                {lang === "fr"
+                  ? "Entraînement continu en lab"
+                  : "Continuous lab practice"}
+              </h3>
+              <p className="text-sm sm:text-base text-[#fff5df]/75 leading-relaxed">
+                {lang === "fr"
+                  ? "Pratique hebdomadaire sur des scénarios réels : investigation SOC, analyse de logs, Active Directory et exploitation web."
+                  : "Weekly practice on realistic scenarios: SOC investigation, log analysis, Active Directory, and web exploitation."}
+              </p>
             </div>
 
-            <div className="rounded-lg border border-primary/30 bg-background/60 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="space-y-2 text-center md:text-left">
-                <div className="flex items-center justify-center md:justify-start gap-2 text-primary font-bold text-base">
-                  <ShieldCheck className="w-5 h-5" />
-                  <span>
-                    {lang === "fr" ? "Profil TryHackMe — TidiX" : "TryHackMe Profile — TidiX"}
+            <div className="space-y-4">
+              {!badgeError && (
+                <img
+                  src="https://tryhackme-badges.s3.amazonaws.com/TidiX.png"
+                  alt={lang === "fr" ? "Badge TryHackMe TidiX" : "TryHackMe Badge TidiX"}
+                  loading="lazy"
+                  onError={() => setBadgeError(true)}
+                  className="rounded-[5px] border border-[#fff5df]/15 max-w-full h-auto"
+                />
+              )}
+              <a
+                href="https://tryhackme.com/p/TidiX"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ff822e] hover:text-[#ffc576] underline underline-offset-4 transition-colors"
+              >
+                <span>
+                  {lang === "fr" ? "Voir le profil TryHackMe" : "View TryHackMe profile"}
+                </span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Certifications Editorial List */}
+          <div className="lg:col-span-7 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ffc576] mb-5">
+              <Award className="w-4 h-4" />
+              <span>
+                {lang === "fr" ? "Certifications" : "Certifications"}
+              </span>
+            </div>
+
+            <div className="divide-y divide-[#fff5df]/12">
+              {certifications.map((cert, index) => (
+                <div
+                  key={index}
+                  className="py-3.5 first:pt-0 last:pb-0 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="text-sm sm:text-base font-semibold text-[#fff5df]">
+                      {cert.name}
+                    </p>
+                    <p className="text-xs text-[#fff5df]/60 mt-0.5">{cert.issuer}</p>
+                  </div>
+                  <span
+                    className={`text-xs font-semibold px-2.5 py-1 rounded-[5px] ${
+                      cert.status === "completed"
+                        ? "bg-[#10352e] text-[#ffc576] border border-[#ffc576]/30"
+                        : "bg-[#ff822e]/15 text-[#ff822e] border border-[#ff822e]/40"
+                    }`}
+                  >
+                    {cert.status === "completed"
+                      ? lang === "fr"
+                        ? "Obtenue"
+                        : "Earned"
+                      : lang === "fr"
+                      ? "En cours"
+                      : "In progress"}
                   </span>
                 </div>
-                <p className="text-muted-foreground text-xs md:text-sm max-w-md">
-                  {lang === "fr"
-                    ? "Pratique continue en sécurité offensive et défensive : CTF, Active Directory, OWASP Top 10 et investigation SOC."
-                    : "Continuous hands-on practice in offensive and defensive security: CTFs, Active Directory, OWASP Top 10, and SOC investigation."}
-                </p>
-              </div>
-
-              <div className="flex flex-col items-center gap-4">
-                {!badgeError && (
-                  <img
-                    src="https://tryhackme-badges.s3.amazonaws.com/TidiX.png"
-                    alt={lang === "fr" ? "Badge TryHackMe TidiX" : "TryHackMe Badge TidiX"}
-                    loading="lazy"
-                    onError={() => setBadgeError(true)}
-                    className="rounded border border-primary/30 max-w-full h-auto"
-                  />
-                )}
-                <Button
-                  size="sm"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-mono"
-                  asChild
-                >
-                  <a
-                    href="https://tryhackme.com/p/TidiX"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    {lang === "fr" ? "Voir le profil TryHackMe" : "View TryHackMe profile"}
-                  </a>
-                </Button>
-              </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Section Certifications - Format JSON */}
-        <div className="mt-12 bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-4 md:p-6 box-glow overflow-x-auto">
-          <div className="font-mono space-y-2 text-xs md:text-sm">
-            <div className="text-primary whitespace-nowrap">
-              $ cat ~/.certifications.json | jq .
-            </div>
-            
-            <div className="text-muted-foreground pl-2 md:pl-4">
-              <span className="text-amber-400 font-semibold">&#123;</span>
-              <div className="pl-4">
-                <span className="text-blue-400">"completed"</span>: [
-                  <div className="pl-4 text-emerald-400 font-semibold">
-                    "RHCSA (Red Hat Certified System Administrator)", 
-                  </div>
-                  <div className="pl-4 text-emerald-400 font-semibold">
-                    "Google Cybersecurity Certificate (Coursera)",
-                  </div>
-                  <div className="pl-4 text-emerald-400 font-semibold">
-                    "Ethical Hacker (Cisco)",
-                  </div>
-                  <div className="pl-4 text-emerald-400 font-semibold">
-                    "Microsoft Certified Security, Compliance and Identity Fundamentals"
-                  </div>
-                ],
-                <span className="text-blue-400">"in_progress"</span>: [
-                  <div className="pl-4 text-yellow-400">
-                    "CPTS (HackTheBox Certified Penetration Testing Specialist)"
-                  </div>
-                ]
-              </div>
-              <span className="text-amber-400 font-semibold">&#125;</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Titre séparateur Skills Centré */}
-        <div className="mt-16 mb-8 text-center">
-          <h3 className="text-2xl md:text-3xl font-bold font-mono text-primary text-glow">
-            $ Skills
-          </h3>
-          <div className="h-0.5 w-16 bg-primary/60 mt-2 box-glow mx-auto" />
-        </div>
-
-        {/* Grille des compétences */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Skills Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
-            <div 
+            <div
               key={index}
-              className="bg-card/50 backdrop-blur-sm border border-primary/30 rounded-lg p-6 hover:border-primary/60 transition-all hover:box-glow"
+              className="rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 hover:border-[#ff822e]/50 transition-colors"
             >
-              <h3 className="text-xl font-bold text-primary mb-4 font-mono">
+              <h3 className="text-lg font-bold text-[#ffc576] mb-4">
                 {category.title}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
-                  <Badge 
+                  <span
                     key={skillIndex}
-                    variant="outline"
-                    className="border-primary/50 text-foreground hover:bg-primary/10 transition-colors font-mono text-xs"
+                    className="font-mono-tech text-xs px-2.5 py-1 rounded-[4px] bg-[#0e0e0e] border border-[#fff5df]/15 text-[#fff5df]/90"
                   >
                     {skill}
-                  </Badge>
+                  </span>
                 ))}
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
