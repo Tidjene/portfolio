@@ -24,6 +24,11 @@ const About = () => {
             summary:
               "Certifié RHCSA, à l'aise avec le durcissement système (SELinux, AppArmor, Seccomp), l'orchestration Kubernetes et l'automatisation en Python et Bash.",
           },
+          {
+            title: "Bourses & Distinctions académiques",
+            summary:
+              "Bourse d'excellence - Master 2 Cybersécurité Opérationnelle (SUP'COM Tunis). Bourse de coopération tunisienne - Licence en Télécommunications. Major de promotion à plusieurs reprises tout au long du cursus universitaire.",
+          },
         ]
       : [
           {
@@ -40,6 +45,11 @@ const About = () => {
             title: "Linux Systems, Cloud & Automation",
             summary:
               "RHCSA certified, comfortable with system hardening (SELinux, AppArmor, Seccomp), Kubernetes security, and Python/Bash automation.",
+          },
+          {
+            title: "Scholarships & Academic Honors",
+            summary:
+              "Excellence Scholarship - Master's in Operational Cybersecurity (SUP'COM Tunis). Tunisian Cooperation Scholarship - Bachelor's in Telecommunications. Top of the class (valedictorian) multiple times throughout university.",
           },
         ];
 
@@ -66,11 +76,11 @@ const About = () => {
             {lang === "fr" ? (
               <>
                 <p>
-                  Diplômé d&apos;un{" "}
+                  Lauréat de la bourse de coopération tunisienne pour ma Licence en Télécommunications, puis d&apos;une bourse d&apos;excellence pour mon{" "}
                   <span className="text-[#ffc576] font-semibold">
                     Master 2 en Cybersécurité Opérationnelle à SUP&apos;COM Tunis
-                  </span>
-                  , j&apos;ai choisi de mettre mes compétences au service de la défense des systèmes et des équipes qui les opèrent.
+                  </span>{" "}
+                  - où j&apos;ai été major de promotion à plusieurs reprises - j&apos;ai choisi de mettre cette rigueur au service de la défense des systèmes et des équipes qui les opèrent.
                 </p>
                 <p>
                   En tant que{" "}
@@ -87,11 +97,11 @@ const About = () => {
             ) : (
               <>
                 <p>
-                  Holding a{" "}
+                  Awarded the Tunisian Cooperation Scholarship for my Bachelor&apos;s in Telecommunications, and later an Excellence Scholarship for my{" "}
                   <span className="text-[#ffc576] font-semibold">
-                    Master&apos;s Degree in Operational Cybersecurity from SUP&apos;COM Tunis
-                  </span>
-                  , I focus on defending production systems and supporting the teams behind them.
+                    Master&apos;s Degree in Operational Cybersecurity at SUP&apos;COM Tunis
+                  </span>{" "}
+                  - graduating top of my class multiple times - I focus on defending production systems and supporting the teams behind them.
                 </p>
                 <p>
                   As{" "}
