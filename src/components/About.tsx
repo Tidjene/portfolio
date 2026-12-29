@@ -44,15 +44,15 @@ const About = () => {
         ];
 
   return (
-    <section id="about" className="py-24 md:py-32 px-6 bg-[#10352e]">
+    <section id="about" className="py-20 md:py-32 px-4 sm:px-6 bg-[#10352e]">
       <div className="container mx-auto max-w-6xl">
         {/* Eyebrow + Display Title */}
-        <div className="mb-14">
+        <div className="mb-12 md:mb-14">
           <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80 mb-4">
             <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
             <span>{lang === "fr" ? "À propos" : "About me"}</span>
           </div>
-          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#ffc576]">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#ffc576] break-words">
             {lang === "fr"
               ? "PENSER L'ATTAQUE. BÂTIR LA DÉFENSE."
               : "THINK THE ATTACK. BUILD THE DEFENSE."}
@@ -60,9 +60,9 @@ const About = () => {
         </div>
 
         {/* 2-Column Editorial Split */}
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left narrative column */}
-          <div className="lg:col-span-6 space-y-6 text-[#fff5df]/90 text-base sm:text-lg leading-relaxed">
+          <div className="lg:col-span-6 min-w-0 space-y-6 text-[#fff5df]/90 text-base sm:text-lg leading-relaxed">
             {lang === "fr" ? (
               <>
                 <p>
@@ -109,7 +109,7 @@ const About = () => {
           </div>
 
           {/* Right accordion column (Djassa Life style) */}
-          <div className="lg:col-span-6 border-t border-[#fff5df]/20">
+          <div className="lg:col-span-6 min-w-0 border-t border-[#fff5df]/20">
             {pillars.map((pillar, index) => {
               const isOpen = openIndex === index;
               return (

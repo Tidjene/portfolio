@@ -68,14 +68,14 @@ const Navbar = () => {
           : "bg-gradient-to-b from-[#0e0e0e]/80 to-transparent"
       }`}
     >
-      <div className="container mx-auto max-w-6xl px-6 h-20 flex items-center justify-between">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick("#hero");
           }}
-          className="font-display text-xl sm:text-2xl tracking-tight text-[#fff5df] hover:text-[#ffc576] transition-colors"
+          className="font-display text-lg sm:text-2xl tracking-tight text-[#fff5df] hover:text-[#ffc576] transition-colors min-w-0 truncate"
         >
           TIDJENE <span className="text-[#ff822e]">OUEDRAOGO</span>
         </a>
@@ -99,11 +99,11 @@ const Navbar = () => {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 md:hidden shrink-0">
           <LanguageSwitch />
           <button
             type="button"
-            className="text-[#fff5df] p-2"
+            className="text-[#fff5df] p-2 -mr-1 shrink-0"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
           >

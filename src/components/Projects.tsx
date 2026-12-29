@@ -108,15 +108,15 @@ const Projects = () => {
         ];
 
   return (
-    <section id="projects" className="py-24 md:py-32 px-6 bg-[#10352e]">
+    <section id="projects" className="py-20 md:py-32 px-4 sm:px-6 bg-[#10352e]">
       <div className="container mx-auto max-w-6xl">
         {/* Eyebrow + Display Title */}
-        <div className="mb-14">
+        <div className="mb-12 md:mb-14">
           <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80 mb-4">
             <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
             <span>{lang === "fr" ? "Réalisations" : "Selected Work"}</span>
           </div>
-          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#ffc576]">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#ffc576] break-words">
             {lang === "fr" ? "CE QUE J'AI CONSTRUIT." : "WHAT I'VE BUILT."}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#fff5df]/80 max-w-2xl">
@@ -138,7 +138,7 @@ const Projects = () => {
             return (
               <article
                 key={index}
-                className={`${colSpan} rounded-[8px] border border-[#fff5df]/15 bg-[#0b2621] p-6 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ff822e]/60 transition-colors`}
+                className={`${colSpan} min-w-0 rounded-[8px] border border-[#fff5df]/15 bg-[#0b2621] p-5 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#ff822e]/60 transition-colors`}
               >
                 <div className="space-y-3">
                   <span className="block text-xs font-semibold uppercase tracking-wider text-[#ff822e]">

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Facebook, Linkedin, Mail } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
@@ -34,20 +34,26 @@ const Contact = () => {
       handle: "@tidix_cyber",
       href: "https://www.tiktok.com/@tidix_cyber",
     },
+    {
+      icon: Facebook,
+      label: "Facebook",
+      handle: "Cybersécurité par Tidjène Ouédraogo",
+      href: "https://www.facebook.com/people/Cybers%C3%A9curit%C3%A9-par-Tidj%C3%A8ne-Ou%C3%A9draogo/61587246239731/",
+    },
   ];
 
   return (
-    <section id="contact" className="pt-24 pb-12 px-6 bg-[#191817]">
+    <section id="contact" className="pt-20 md:pt-24 pb-12 px-4 sm:px-6 bg-[#191817]">
       <div className="container mx-auto max-w-6xl">
-        <div className="grid lg:grid-cols-12 gap-12 items-start pb-20 border-b border-[#fff5df]/15">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-16 md:pb-20 border-b border-[#fff5df]/15">
           {/* Left editorial CTA */}
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 min-w-0 space-y-5">
             <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80">
               <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
               <span>Contact</span>
             </div>
 
-            <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df]">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df] break-words">
               {lang === "fr" ? "ON DISCUTE ?" : "LET'S TALK."}
             </h2>
 
@@ -59,29 +65,29 @@ const Contact = () => {
           </div>
 
           {/* Right clean contact rows */}
-          <div className="lg:col-span-6 border-t border-[#fff5df]/20">
+          <div className="lg:col-span-6 min-w-0 border-t border-[#fff5df]/20">
             {contactLinks.map((link, index) => (
               <a
                 key={index}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-5 border-b border-[#fff5df]/20 flex items-center justify-between gap-4 group"
+                className="py-5 border-b border-[#fff5df]/20 flex items-center justify-between gap-3 group"
               >
-                <div className="flex items-center gap-4">
-                  <span className="w-10 h-10 rounded-[5px] border border-[#fff5df]/20 bg-[#0e0e0e] flex items-center justify-center text-[#ff822e] group-hover:border-[#ff822e] transition-colors">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                  <span className="w-10 h-10 rounded-[5px] border border-[#fff5df]/20 bg-[#0e0e0e] flex items-center justify-center shrink-0 text-[#ff822e] group-hover:border-[#ff822e] transition-colors">
                     <link.icon className="w-5 h-5" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-base sm:text-lg font-bold text-[#fff5df] group-hover:text-[#ffc576] transition-colors">
                       {link.label}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#fff5df]/60">
+                    <p className="text-xs sm:text-sm text-[#fff5df]/60 truncate">
                       {link.handle}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-[#ff822e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="w-5 h-5 shrink-0 text-[#ff822e] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             ))}
           </div>

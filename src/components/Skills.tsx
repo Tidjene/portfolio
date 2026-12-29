@@ -95,10 +95,10 @@ const Skills = () => {
         ];
 
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 bg-[#0e0e0e]">
+    <section id="skills" className="py-20 md:py-32 px-4 sm:px-6 bg-[#0e0e0e]">
       <div className="container mx-auto max-w-6xl">
         {/* Eyebrow + Display Title */}
-        <div className="mb-14">
+        <div className="mb-12 md:mb-14">
           <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80 mb-4">
             <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
             <span>
@@ -107,7 +107,7 @@ const Skills = () => {
                 : "Hands-on & Certifications"}
             </span>
           </div>
-          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df]">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fff5df] break-words">
             {lang === "fr" ? "SUR LE TERRAIN." : "ON THE FIELD."}
           </h2>
         </div>
@@ -115,7 +115,7 @@ const Skills = () => {
         {/* TryHackMe (Left) + Certifications (Right) 2-Column Block */}
         <div className="grid lg:grid-cols-12 gap-8 mb-16">
           {/* TryHackMe Vertical Card */}
-          <div className="lg:col-span-5 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 min-w-0 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ff822e]">
                 <ShieldCheck className="w-4 h-4" />
@@ -133,12 +133,12 @@ const Skills = () => {
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="overflow-x-auto">
+            <div className="space-y-4 min-w-0">
+              <div className="w-full overflow-hidden h-[136px] sm:h-[176px]">
                 <iframe
                   srcDoc={TRYHACKME_BADGE_SRC_DOC}
                   title="TryHackMe Badge TidiX"
-                  className="w-[350px] h-[176px] border-0 bg-transparent overflow-hidden shrink-0"
+                  className="w-[350px] h-[176px] border-0 bg-transparent overflow-hidden origin-top-left scale-[0.76] sm:scale-100"
                   scrolling="no"
                 />
               </div>
@@ -157,7 +157,7 @@ const Skills = () => {
           </div>
 
           {/* Certifications Editorial List */}
-          <div className="lg:col-span-7 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-6 sm:p-8">
+          <div className="lg:col-span-7 min-w-0 rounded-[8px] border border-[#fff5df]/14 bg-[#191817] p-5 sm:p-8">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#ffc576] mb-5">
               <Award className="w-4 h-4" />
               <span>Certifications</span>

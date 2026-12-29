@@ -26,10 +26,10 @@ const Hero = () => {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 container mx-auto max-w-6xl px-6 my-auto py-12">
+      <div className="relative z-10 container mx-auto max-w-6xl px-4 sm:px-6 my-auto py-10 sm:py-12">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left editorial column */}
-          <div className="lg:col-span-8 space-y-6 text-left">
+          <div className="lg:col-span-8 min-w-0 space-y-6 text-left">
             <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#fff5df]/80">
               <span className="inline-block w-8 h-[2px] bg-[#ff822e]" />
               <span>
@@ -39,7 +39,7 @@ const Hero = () => {
               </span>
             </div>
 
-            <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[6.2rem] text-[#fff5df]">
+            <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[6.2rem] text-[#fff5df] break-words">
               SOC ANALYST
               <br />
               <span className="text-[#ff822e]">
@@ -75,8 +75,8 @@ const Hero = () => {
           </div>
 
           {/* Right human portrait column */}
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="relative w-64 sm:w-72 lg:w-full max-w-[300px]">
+          <div className="lg:col-span-4 min-w-0 flex justify-start lg:justify-end">
+            <div className="relative w-full max-w-[260px] sm:max-w-[300px]">
               <div className="aspect-[4/5] rounded-[8px] overflow-hidden border border-[#fff5df]/15 bg-[#191817]">
                 <img
                   src={`${import.meta.env.BASE_URL}image.jpg`}
@@ -97,7 +97,7 @@ const Hero = () => {
       </div>
 
       {/* Bottom utility bar */}
-      <div className="relative z-10 container mx-auto max-w-6xl px-6 pt-6 border-t border-[#fff5df]/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#fff5df]/65">
+      <div className="relative z-10 container mx-auto max-w-6xl px-4 sm:px-6 pt-6 border-t border-[#fff5df]/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#fff5df]/65">
         <button
           type="button"
           onClick={() => scrollTo("about")}
